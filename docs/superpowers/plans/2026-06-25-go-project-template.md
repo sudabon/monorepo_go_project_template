@@ -235,10 +235,13 @@ func TestDomainLayerDependencies(t *testing.T) {
 }
 
 // layerAfterSourceRoot は import パス中で sourceRootName の直後に来る層名を返す。
+// モジュールパス自体に sourceRootName と同名のセグメントが含まれる場合
+// （例: module github.com/sudabon/todo_app 配下の todo_app パッケージ）に
+// 誤検出しないよう、最後に出現する sourceRootName を基準にする。
 func layerAfterSourceRoot(importPath string) (string, bool) {
 	segs := strings.Split(importPath, "/")
-	for i, s := range segs {
-		if s == sourceRootName && i+1 < len(segs) {
+	for i := len(segs) - 1; i >= 0; i-- {
+		if segs[i] == sourceRootName && i+1 < len(segs) {
 			return segs[i+1], true
 		}
 	}
