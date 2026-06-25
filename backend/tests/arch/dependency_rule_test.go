@@ -62,6 +62,8 @@ func TestDomainLayerDependencies(t *testing.T) {
 // モジュールパス自体に sourceRootName と同名のセグメントが含まれる場合
 // （例: module github.com/sudabon/todo_app 配下の todo_app パッケージ）に
 // 誤検出しないよう、最後に出現する sourceRootName を基準にする。
+// これは internal/<sourceRootName>/<layer> のネスト構成を前提とする。
+// 構成をフラット化する場合は sourceRootName を一意な名前にリネームすること。
 func layerAfterSourceRoot(importPath string) (string, bool) {
 	segs := strings.Split(importPath, "/")
 	for i := len(segs) - 1; i >= 0; i-- {
